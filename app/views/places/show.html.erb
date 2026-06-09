@@ -1,16 +1,28 @@
 <h1><%= @place["name"] %></h1>
 
-<h2>My Entries</h2>
-<% for entry in @entries %>
-  <h3><%= entry["title"] %></h3>
-  <h4><%= entry["occurred_on"] %></h4>
-  <p><%= entry["description"] %></p>
+<% if @current_user != nil %>
+  <h2>My Entries</h2>
+<% end %>
+
+<div class="row">
+  <% for entry in @entries %>
+    <div class="col-12 col-md-4 mb-4">
+      <h3><%= entry["title"] %></h3>
+      <h5 class="text-muted"><%= entry["occurred_on"] %></h5>
+      <% if entry.uploaded_image.attached? %>
+        <img src="<%= url_for(entry.uploaded_image) %>" class="img-fluid mb-2">
+      <% end %>
+      <p><%= entry["description"] %></p>
+    </div>
+  <% end %>
+</div>
+
+<% if @current_user != nil %>
+  <p>
+    <a href="/entries/new?place_id=<%= @place["id"] %>" class="btn btn-primary">New Entry</a>
+  </p>
 <% end %>
 
 <p>
-  <a href="/entries/new?place_id=<%= @place["id"] %>">New Entry</a>
-</p>
-
-<p>
-  <a href="/places">Back to All Places</a>
+  <a href="/places" class="btn btn-secondary">Back to All Places</a>
 </p>
